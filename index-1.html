@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nahumu Chihonelo | Jifunze Kifaransa kwa Kiswahili</title>
+<meta name="description" content="Jifunze Kifaransa kwa Kiswahili na Nahumu Chihonelo. Masomo ya msingi, matamshi ya sauti, misemo ya kila siku na mazoezi.">
+<style>
+  :root{
+    --navy:#16213e; --navy-2:#0f172a; --cream:#fbf7ef; --paper:#fffdf8;
+    --red:#d64545; --blue:#2f5d9f; --gold:#d9a441; --ink:#23304a;
+    --muted:#65718a; --line:#e7dfd1; --shadow:0 18px 50px rgba(22,33,62,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,92%);margin:auto}
+  .tricolor{height:5px;background:linear-gradient(90deg,var(--blue) 0 33.33%,#fff 33.33% 66.66%,var(--red) 66.66% 100%)}
+  header{position:sticky;top:0;z-index:50;background:rgba(251,247,239,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:15px 0;gap:24px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}
+  .monogram{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-family:Georgia,serif;font-size:17px;border:2px solid var(--gold)}
+  .brand small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.8px;text-transform:uppercase}
+  .navlinks{display:flex;gap:26px;font-size:14px;font-weight:600;color:#3d4962}
+  .navlinks a:hover{color:var(--red)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px;border:0;cursor:pointer;transition:.2s}
+  .btn-primary{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(214,69,69,.22)}
+  .btn-primary:hover{transform:translateY(-2px);background:#bf3939}
+  .btn-ghost{background:transparent;border:1px solid #cfc6b6;color:var(--navy)}
+  .btn-ghost:hover{background:#fff}
+  .hero{padding:70px 0 60px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;right:-130px;top:-120px;width:430px;height:430px;border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,.20),transparent 65%)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--red);margin-bottom:18px}
+  .eyebrow:before{content:"";width:28px;height:2px;background:var(--red)}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(40px,5.4vw,66px);line-height:1.08;color:var(--navy);letter-spacing:-1.5px;margin-bottom:20px}
+  h1 em{color:var(--red);font-style:italic}
+  .hero p{font-size:17px;color:#536078;max-width:570px;margin-bottom:28px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-note{margin-top:24px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;background:#3fa66b;border-radius:50%;box-shadow:0 0 0 4px rgba(63,166,107,.12)}
+  .portrait-card{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:14px;box-shadow:var(--shadow);transform:rotate(1.5deg);position:relative}
+  .portrait-card:after{content:"Bonjour!";position:absolute;right:-16px;top:28px;background:var(--gold);color:var(--navy);font-family:Georgia,serif;font-style:italic;padding:9px 16px;border-radius:999px;font-weight:700;transform:rotate(4deg);box-shadow:0 8px 16px rgba(0,0,0,.08)}
+  .portrait{aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#dbe5f4,#f2e5cb);display:grid;place-items:center;position:relative}
+  .portrait img{width:100%;height:100%;object-fit:cover;display:block}
+  .portrait .initials{font-family:Georgia,serif;font-size:74px;color:var(--navy);opacity:.75}
+  .portrait-caption{padding:16px 12px 6px;display:flex;justify-content:space-between;align-items:center}
+  .portrait-caption strong{display:block;font-family:Georgia,serif;font-size:20px;color:var(--navy)}
+  .portrait-caption span{font-size:12px;color:var(--muted);letter-spacing:.6px;text-transform:uppercase;font-weight:700}
+  .flag{font-size:24px}
+  .stats{background:var(--navy);color:#fff;padding:26px 0}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+  .stat strong{display:block;font-family:Georgia,serif;font-size:30px;color:#f3d08a}
+  .stat span{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#b9c2d6}
+  section{padding:82px 0}
+  .section-head{max-width:660px;margin-bottom:40px}
+  .section-head h2{font-family:Georgia,serif;font-size:clamp(30px,4vw,44px);color:var(--navy);line-height:1.2;margin-bottom:12px;letter-spacing:-.8px}
+  .section-head p{color:var(--muted);font-size:16px}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+  .lesson-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .lesson-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px;transition:.22s;position:relative;overflow:hidden}
+  .lesson-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d9c9ad}
+  .lesson-num{font-family:Georgia,serif;font-size:14px;color:var(--gold);font-weight:700;margin-bottom:12px}
+  .lesson-card h3{font-family:Georgia,serif;font-size:22px;color:var(--navy);margin-bottom:8px}
+  .lesson-card p{font-size:14px;color:var(--muted);margin-bottom:16px}
+  .tag{display:inline-block;background:#f0ebdf;color:#6a5a3d;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:700;letter-spacing:.5px}
+  .lesson-card .go{position:absolute;right:22px;bottom:22px;font-size:18px;color:var(--red);opacity:0;transition:.2s}
+  .lesson-card:hover .go{opacity:1;right:26px}
+  .module{background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 8px 30px rgba(22,33,62,.05)}
+  .tabs{display:flex;gap:4px;padding:10px;background:#f4eee2;overflow:auto}
+  .tab{border:0;background:transparent;padding:11px 18px;border-radius:999px;font-weight:700;font-size:13px;color:#6b664f;cursor:pointer;white-space:nowrap}
+  .tab.active{background:var(--navy);color:#fff}
+  .tab-panel{display:none;padding:32px}
+  .tab-panel.active{display:block}
+  .phrase-table{width:100%;border-collapse:collapse}
+  .phrase-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line)}
+  .phrase-table td{padding:14px 12px;border-bottom:1px solid #f1ebdf;font-size:15px;vertical-align:middle}
+  .phrase-table tr:last-child td{border-bottom:0}
+  .fr{font-weight:700;color:var(--navy)}
+  .sw{color:#5a657c}
+  .say{width:34px;height:34px;border-radius:50%;border:1px solid #d9d0bf;background:#fff;color:var(--red);cursor:pointer;font-size:14px;display:grid;place-items:center;transition:.2s}
+  .say:hover{background:var(--red);color:#fff;border-color:var(--red);transform:scale(1.06)}
+  .sound-note{display:flex;gap:12px;align-items:flex-start;background:#f6f1e6;border-left:3px solid var(--gold);padding:16px 18px;border-radius:0 12px 12px 0;margin-top:20px;font-size:13px;color:#6a614f}
+  .pronounce-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+  .sound-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center;transition:.2s}
+  .sound-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+  .sound-card .big{font-family:Georgia,serif;font-size:30px;color:var(--navy);margin-bottom:5px}
+  .sound-card .hint{font-size:12px;color:var(--muted);margin-bottom:14px}
+  .quiz{background:var(--navy);color:#fff;border-radius:26px;padding:38px;margin-top:26px;position:relative;overflow:hidden}
+  .quiz:after{content:"?";position:absolute;right:20px;top:-40px;font-family:Georgia,serif;font-size:180px;color:rgba(255,255,255,.04)}
+  .quiz h3{font-family:Georgia,serif;font-size:28px;margin-bottom:6px;position:relative}
+  .quiz p.sub{color:#b7c1d6;font-size:14px;margin-bottom:22px;position:relative}
+  .quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+  .quiz-options button{text-align:left;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-size:14px;transition:.2s}
+  .quiz-options button:hover{background:rgba(255,255,255,.12)}
+  .quiz-options button.correct{background:#2f7d5b;border-color:#4eb185}
+  .quiz-options button.wrong{background:#8d3535;border-color:#c45a5a}
+  .quiz-feedback{margin-top:14px;font-size:13px;color:#f3d08a;min-height:20px;position:relative}
+  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:center}
+  .about-photo{background:var(--paper);padding:12px;border:1px solid var(--line);border-radius:22px;transform:rotate(-1.5deg);box-shadow:var(--shadow)}
+  .about-photo .portrait{aspect-ratio:1/1;border-radius:15px}
+  .about-copy h2{font-family:Georgia,serif;font-size:40px;color:var(--navy);line-height:1.15;margin-bottom:18px}
+  .about-copy p{color:#58647b;margin-bottom:16px;font-size:15px}
+  .quote{border-left:3px solid var(--red);padding-left:20px;font-family:Georgia,serif;font-style:italic;font-size:19px;color:var(--navy);margin:24px 0}
+  .contact{background:var(--navy);color:#fff;border-radius:28px;padding:52px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+  .contact h2{font-family:Georgia,serif;font-size:38px;line-height:1.2;margin-bottom:12px}
+  .contact p{color:#b9c3d7;font-size:15px}
+  .contact-form{display:grid;gap:11px}
+  .contact-form input,.contact-form textarea{width:100%;padding:14px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:14px}
+  .contact-form input::placeholder,.contact-form textarea::placeholder{color:#9aa8c0}
+  .contact-form textarea{min-height:100px;resize:vertical}
+  footer{padding:36px 0;border-top:1px solid var(--line);margin-top:20px}
+  .footer-grid{display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+  .footer-grid p{font-size:13px;color:var(--muted)}
+  .socials{display:flex;gap:10px}
+  .socials a{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--navy)}
+  .socials a:hover{background:var(--navy);color:#fff}
+  .mobile-menu{display:none;background:none;border:0;font-size:24px;color:var(--navy);cursor:pointer}
+  @media(max-width:900px){
+    .hero-grid,.about-grid,.contact{grid-template-columns:1fr}
+    .lesson-grid{grid-template-columns:1fr 1fr}
+    .stats-grid{grid-template-columns:1fr 1fr;gap:26px}
+    .navlinks{display:none}
+    .mobile-menu{display:block}
+    .hero{padding:46px 0}
+    section{padding:60px 0}
+    .about-photo{max-width:360px}
+  }
+  @media(max-width:600px){
+    .lesson-grid,.pronounce-grid,.quiz-options{grid-template-columns:1fr}
+    .portrait-card{transform:none;max-width:360px;margin:auto}
+    .portrait-card:after{right:4px}
+    .tab-panel{padding:22px 16px}
+    .phrase-table th:nth-child(3),.phrase-table td:nth-child(3){display:none}
+    .contact{padding:30px 22px}
+    .about-copy h2,.contact h2{font-size:30px}
+  }
+</style>
+</head>
+<body>
+<div class="tricolor"></div>
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#nyumbani" class="brand">
+        <span class="monogram">NC</span>
+        <span>Nahumu Chihonelo<small>Kifaransa kwa Kiswahili</small></span>
+      </a>
+      <div class="navlinks">
+        <a href="#masomo">Masomo</a>
+        <a href="#matamshi">Matamshi</a>
+        <a href="#mazoezi">Mazoezi</a>
+        <a href="#kuhusu">Kuhusu</a>
+        <a href="#mawasiliano">Mawasiliano</a>
+      </div>
+      <a href="#masomo" class="btn btn-primary">Anza kujifunza</a>
+      <button class="mobile-menu" aria-label="Menyu">☰</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="nyumbani">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Karibu kwenye darasa lako</div>
+      <h1>Jifunze <em>Kifaransa</em> kwa urahisi, kwa Kiswahili.</h1>
+      <p>Masomo rahisi, matamshi ya sauti na mazoezi ya kila siku ili uanze kuzungumza Kifaransa kwa kujiamini — popote ulipo.</p>
+      <div class="hero-actions">
+        <a href="#masomo" class="btn btn-primary">Anza somo la kwanza →</a>
+        <a href="#matamshi" class="btn btn-ghost">Sikiliza matamshi</a>
+      </div>
+      <div class="hero-note"><span class="dot"></span> Masomo ya kuanzia — hakuna uzoefu unaohitajika</div>
+    </div>
+    <div class="portrait-card">
+      <div class="portrait">
+        <!-- Badilisha mstari huu na picha yako: <img src="picha-yangu.jpg" alt="Nahumu Chihonelo"> -->
+        <div class="initials">NC</div>
+      </div>
+      <div class="portrait-caption">
+        <div><strong>Nahumu Chihonelo</strong><span>Mwalimu wako</span></div>
+        <div class="flag">🇫🇷</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><strong>6+</strong><span>Mada za msingi</span></div>
+    <div class="stat"><strong>50+</strong><span>Misemo ya kila siku</span></div>
+    <div class="stat"><strong>30+</strong><span>Maneno yenye sauti</span></div>
+    <div class="stat"><strong>100%</strong><span>Kwa Kiswahili</span></div>
+  </div>
+</div>
+
+<section id="masomo">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Mtaala wa msingi</div>
+      <h2>Anza na msingi, jenga hadi kuzungumza.</h2>
+      <p>Kila somo limeandaliwa kwa lugha rahisi ya Kiswahili. Bofya somo lolote kuanza kusoma na kusikiliza.</p>
+    </div>
+    <div class="lesson-grid">
+      <a class="lesson-card" href="#masomo-ya-msingi"><div class="lesson-num">SOMO 01</div><h3>Salamu na Utambulisho</h3><p>Jifunze kumsalimu mtu, kujitambulisha na kumuuliza habari.</p><span class="tag">Msingi</span><span class="go">→</span></a>
+      <a class="lesson-card" href="#masomo-ya-msingi"><div class="lesson-num">SOMO 02</div><h3>Alfabeti na Sauti</h3><p>Herufi za Kifaransa na jinsi ya kuzitamka kwa usahihi.</p><span class="tag">Matamshi</span><span class="go">→</span></a>
+      <a class="lesson-card" href="#masomo-ya-msingi"><div class="lesson-num">SOMO 03</div><h3>Namba na Muda</h3><p>Hesabu kutoka moja hadi ishirini, siku na saa.</p><span class="tag">Msamiati</span><span class="go">→</span></a>
+      <a class="lesson-card" href="#masomo-ya-msingi"><div class="lesson-num">SOMO 04</div><h3>Vitenzi vya Msingi</h3><p>Être na Avoir: vitenzi viwili muhimu zaidi katika Kifaransa.</p><span class="tag">Sarufi</span><span class="go">→</span></a>
+      <a class="lesson-card" href="#masomo-ya-msingi"><div class="lesson-num">SOMO 05</div><h3>Maisha ya Kila Siku</h3><p>Maneno ya sokoni, mgahawani, safarini na majumbani.</p><span class="tag">Mazungumzo</span><span class="go">→</span></a>
+      <a class="lesson-card" href="#masomo-ya-msingi"><div class="lesson-num">SOMO 06</div><h3>Sarufi Rahisi</h3><p>Jinsia ya nomino, makala na sentensi za msingi.</p><span class="tag">Sarufi</span><span class="go">→</span></a>
+    </div>
+
+    <div class="module" id="masomo-ya-msingi" style="margin-top:32px">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="salamu">Salamu</button>
+        <button class="tab" data-tab="alfabeti">Alfabeti</button>
+        <button class="tab" data-tab="namba">Namba</button>
+        <button class="tab" data-tab="vitenzi">Vitenzi</button>
+        <button class="tab" data-tab="misemo">Misemo</button>
+        <button class="tab" data-tab="sarufi">Sarufi</button>
+      </div>
+
+      <div class="tab-panel active" id="salamu">
+        <h3 style="font-family:Georgia,serif;color:var(--navy);font-size:26px;margin-bottom:6px">Salamu za Kifaransa</h3>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:20px">Bofya kitufe cha sauti ili kusikiliza matamshi halisi ya Kifaransa.</p>
+        <table class="phrase-table">
+          <thead><tr><th>Kifaransa</th><th>Kiswahili</th><th>Sauti</th></tr></thead>
+          <tbody>
+            <tr><td class="fr">Bonjour</td><td class="sw">Habari za asubuhi / Hujambo</td><td><button class="say" data-say="Bonjour">▶</button></td></tr>
+            <tr><td class="fr">Bonsoir</td><td class="sw">Habari za jioni</td><td><button class="say" data-say="Bonsoir">▶</button></td></tr>
+            <tr><td class="fr">Salut</td><td class="sw">Mambo / Hujambo (kwa rafiki)</td><td><button class="say" data-say="Salut">▶</button></td></tr>
+            <tr><td class="fr">Comment ça va ?</td><td class="sw">Habari yako?</td><td><button class="say" data-say="Comment ça va ?">▶</button></td></tr>
+            <tr><td class="fr">Ça va bien, merci.</td><td class="sw">Nzuri, asante.</td><td><button class="say" data-say="Ça va bien, merci.">▶</button></td></tr>
+            <tr><td class="fr">Je m'appelle Nahumu.</td><td class="sw">Naitwa Nahumu.</td><td><button class="say" data-say="Je m'appelle Nahumu.">▶</button></td></tr>
+            <tr><td class="fr">Enchanté(e) !</td><td class="sw">Nimefurahi kukutana nawe!</td><td><button class="say" data-say="Enchanté !">▶</button></td></tr>
+            <tr><td class="fr">Au revoir</td><td class="sw">Kwaheri</td><td><button class="say" data-say="Au revoir">▶</button></td></tr>
+            <tr><td class="fr">À bientôt</td><td class="sw">Tutaonana hivi karibuni</td><td><button class="say" data-say="À bientôt">▶</button></td></tr>
+            <tr><td class="fr">Merci beaucoup</td><td class="sw">Asante sana</td><td><button class="say" data-say="Merci beaucoup">▶</button></td></tr>
+            <tr><td class="fr">S'il vous plaît</td><td class="sw">Tafadhali</td><td><button class="say" data-say="S'il vous plaît">▶</button></td></tr>
+            <tr><td class="fr">Excusez-moi</td><td class="sw">Samahani</td><td><button class="say" data-say="Excusez-moi">▶</button></td></tr>
+          </tbody>
+        </table>
+        <div class="sound-note"><span>💡</span><div><strong>Kidokezo:</strong> Neno <em>bonjour</em> hutumika mchana, wakati <em>bonsoir</em> hutumika jioni. Kwa marafiki, unaweza kutumia <em>salut</em>.</div></div>
+      </div>
+
+      <div class="tab-panel" id="alfabeti">
+        <h3 style="font-family:Georgia,serif;color:var(--navy);font-size:26px;margin-bottom:6px">Alfabeti ya Kifaransa</h3>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:20px">Kifaransa kina herufi 26, lakini baadhi ya herufi hutamkwa tofauti na Kiswahili.</p>
+        <table class="phrase-table">
+          <thead><tr><th>Herufi</th><th>Jina kwa Kifaransa</th><th>Sauti</th></tr></thead>
+          <tbody>
+            <tr><td class="fr">A a</td><td class="sw">a — kama "a" katika "baba"</td><td><button class="say" data-say="A">▶</button></td></tr>
+            <tr><td class="fr">B b</td><td class="sw">bé — kama "be"</td><td><button class="say" data-say="Bé">▶</button></td></tr>
+            <tr><td class="fr">C c</td><td class="sw">cé — kama "se"</td><td><button class="say" data-say="Cé">▶</button></td></tr>
+            <tr><td class="fr">D d</td><td class="sw">dé — kama "de"</td><td><button class="say" data-say="Dé">▶</button></td></tr>
+            <tr><td class="fr">E e</td><td class="sw">e — kama "e" katika "meza"</td><td><button class="say" data-say="E">▶</button></td></tr>
+            <tr><td class="fr">F f</td><td class="sw">effe — kama "ef"</td><td><button class="say" data-say="Effe">▶</button></td></tr>
+            <tr><td class="fr">G g</td><td class="sw">gé — kama "je"</td><td><button class="say" data-say="Gé">▶</button></td></tr>
+            <tr><td class="fr">H h</td><td class="sw">ache — "ash"</td><td><button class="say" data-say="Ache">▶</button></td></tr>
+            <tr><td class="fr">I i</td><td class="sw">i — kama "i" katika "sisi"</td><td><button class="say" data-say="I">▶</button></td></tr>
+            <tr><td class="fr">J j</td><td class="sw">ji — kama "ji"</td><td><button class="say" data-say="Ji">▶</button></td></tr>
+            <tr><td class="fr">K k</td><td class="sw">ka — kama "ka"</td><td><button class="say" data-say="Ka">▶</button></td></tr>
+            <tr><td class="fr">L l</td><td class="sw">elle — kama "el"</td><td><button class="say" data-say="Elle">▶</button></td></tr>
+            <tr><td class="fr">M m</td><td class="sw">emme — kama "em"</td><td><button class="say" data-say="Emme">▶</button></td></tr>
+            <tr><td class="fr">N n</td><td class="sw">enne — kama "en"</td><td><button class="say" data-say="Enne">▶</button></td></tr>
+            <tr><td class="fr">O o</td><td class="sw">o — kama "o" katika "motokaa"</td><td><button class="say" data-say="O">▶</button></td></tr>
+            <tr><td class="fr">P p</td><td class="sw">pé — kama "pe"</td><td><button class="say" data-say="Pé">▶</button></td></tr>
+            <tr><td class="fr">Q q</td><td class="sw">qu — kama "ki"</td><td><button class="say" data-say="Qu">▶</button></td></tr>
+            <tr><td class="fr">R r</td><td class="sw">erre — "er" yenye msisitizo wa kooni</td><td><button class="say" data-say="Erre">▶</button></td></tr>
+            <tr><td class="fr">S s</td><td class="sw">esse — kama "es"</td><td><button class="say" data-say="Esse">▶</button></td></tr>
+            <tr><td class="fr">T t</td><td class="sw">té — kama "te"</td><td><button class="say" data-say="Té">▶</button></td></tr>
+            <tr><td class="fr">U u</td><td class="sw">u — sauti kati ya "u" na "i"</td><td><button class="say" data-say="U">▶</button></td></tr>
+            <tr><td class="fr">V v</td><td class="sw">vé — kama "ve"</td><td><button class="say" data-say="Vé">▶</button></td></tr>
+            <tr><td class="fr">W w</td><td class="sw">double vé — "du-bul-ve"</td><td><button class="say" data-say="Double vé">▶</button></td></tr>
+            <tr><td class="fr">X x</td><td class="sw">ixe — kama "iks"</td><td><button class="say" data-say="Ixe">▶</button></td></tr>
+            <tr><td class="fr">Y y</td><td class="sw">i grec — "i grek"</td><td><button class="say" data-say="I grec">▶</button></td></tr>
+            <tr><td class="fr">Z z</td><td class="sw">zède — kama "zed"</td><td><button class="say" data-say="Zède">▶</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tab-panel" id="namba">
+        <h3 style="font-family:Georgia,serif;color:var(--navy);font-size:26px;margin-bottom:6px">Namba kwa Kifaransa</h3>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:20px">Anza kwa namba moja hadi kumi, kisha endelea hadi ishirini.</p>
+        <table class="phrase-table">
+          <thead><tr><th>Namba</th><th>Kifaransa</th><th>Kiswahili</th><th>Sauti</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="fr">un / une</td><td class="sw">moja</td><td><button class="say" data-say="un">▶</button></td></tr>
+            <tr><td>2</td><td class="fr">deux</td><td class="sw">mbili</td><td><button class="say" data-say="deux">▶</button></td></tr>
+            <tr><td>3</td><td class="fr">trois</td><td class="sw">tatu</td><td><button class="say" data-say="trois">▶</button></td></tr>
+            <tr><td>4</td><td class="fr">quatre</td><td class="sw">nne</td><td><button class="say" data-say="quatre">▶</button></td></tr>
+            <tr><td>5</td><td class="fr">cinq</td><td class="sw">tano</td><td><button class="say" data-say="cinq">▶</button></td></tr>
+            <tr><td>6</td><td class="fr">six</td><td class="sw">sita</td><td><button class="say" data-say="six">▶</button></td></tr>
+            <tr><td>7</td><td class="fr">sept</td><td class="sw">saba</td><td><button class="say" data-say="sept">▶</button></td></tr>
+            <tr><td>8</td><td class="fr">huit</td><td class="sw">nane</td><td><button class="say" data-say="huit">▶</button></td></tr>
+            <tr><td>9</td><td class="fr">neuf</td><td class="sw">tisa</td><td><button class="say" data-say="neuf">▶</button></td></tr>
+            <tr><td>10</td><td class="fr">dix</td><td class="sw">kumi</td><td><button class="say" data-say="dix">▶</button></td></tr>
+            <tr><td>11</td><td class="fr">onze</td><td class="sw">kumi na moja</td><td><button class="say" data-say="onze">▶</button></td></tr>
+            <tr><td>12</td><td class="fr">douze</td><td class="sw">kumi na mbili</td><td><button class="say" data-say="douze">▶</button></td></tr>
+            <tr><td>13</td><td class="fr">treize</td><td class="sw">kumi na tatu</td><td><button class="say" data-say="treize">▶</button></td></tr>
+            <tr><td>14</td><td class="fr">quatorze</td><td class="sw">kumi na nne</td><td><button class="say" data-say="quatorze">▶</button></td></tr>
+            <tr><td>15</td><td class="fr">quinze</td><td class="sw">kumi na tano</td><td><button class="say" data-say="quinze">▶</button></td></tr>
+            <tr><td>16</td><td class="fr">seize</td><td class="sw">kumi na sita</td><td><button class="say" data-say="seize">▶</button></td></tr>
+            <tr><td>17</td><td class="fr">dix-sept</td><td class="sw">kumi na saba</td><td><button class="say" data-say="dix-sept">▶</button></td></tr>
+            <tr><td>18</td><td class="fr">dix-huit</td><td class="sw">kumi na nane</td><td><button class="say" data-say="dix-huit">▶</button></td></tr>
+            <tr><td>19</td><td class="fr">dix-neuf</td><td class="sw">kumi na tisa</td><td><button class="say" data-say="dix-neuf">▶</button></td></tr>
+            <tr><td>20</td><td class="fr">vingt</td><td class="sw">ishirini</td><td><button class="say" data-say="vingt">▶</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tab-panel" id="vitenzi">
+        <h3 style="font-family:Georgia,serif;color:var(--navy);font-size:26px;margin-bottom:6px">Vitenzi viwili muhimu</h3>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:20px">Vitazi <em>être</em> (kuwa) na <em>avoir</em> (kuwa na) hutumika kila siku katika Kifaransa.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
+          <div>
+            <h4 style="color:var(--navy);margin-bottom:10px">Être — Kuwa</h4>
+            <table class="phrase-table">
+              <tr><td class="fr">Je suis</td><td class="sw">Mimi ni</td><td><button class="say" data-say="Je suis">▶</button></td></tr>
+              <tr><td class="fr">Tu es</td><td class="sw">Wewe ni</td><td><button class="say" data-say="Tu es">▶</button></td></tr>
+              <tr><td class="fr">Il / Elle est</td><td class="sw">Yeye ni</td><td><button class="say" data-say="Il est">▶</button></td></tr>
+              <tr><td class="fr">Nous sommes</td><td class="sw">Sisi ni</td><td><button class="say" data-say="Nous sommes">▶</button></td></tr>
+              <tr><td class="fr">Vous êtes</td><td class="sw">Nyinyi ni / Wewe ni</td><td><button class="say" data-say="Vous êtes">▶</button></td></tr>
+              <tr><td class="fr">Ils / Elles sont</td><td class="sw">Wao ni</td><td><button class="say" data-say="Ils sont">▶</button></td></tr>
+            </table>
+          </div>
+          <div>
+            <h4 style="color:var(--navy);margin-bottom:10px">Avoir — Kuwa na</h4>
+            <table class="phrase-table">
+              <tr><td class="fr">J'ai</td><td class="sw">Mimi nina</td><td><button class="say" data-say="J'ai">▶</button></td></tr>
+              <tr><td class="fr">Tu as</td><td class="sw">Wewe una</td><td><button class="say" data-say="Tu as">▶</button></td></tr>
+              <tr><td class="fr">Il / Elle a</td><td class="sw">Yeye ana</td><td><button class="say" data-say="Il a">▶</button></td></tr>
+              <tr><td class="fr">Nous avons</td><td class="sw">Sisi tuna</td><td><button class="say" data-say="Nous avons">▶</button></td></tr>
+              <tr><td class="fr">Vous avez</td><td class="sw">Nyinyi mna</td><td><button class="say" data-say="Vous avez">▶</button></td></tr>
+              <tr><td class="fr">Ils / Elles ont</td><td class="sw">Wao wana</td><td><button class="say" data-say="Ils ont">▶</button></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="misemo">
+        <h3 style="font-family:Georgia,serif;color:var(--navy);font-size:26px;margin-bottom:6px">Misemo ya kila siku</h3>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:20px">Misemo hii itakusaidia sokoni, mgahawani, safarini na kwenye mazungumzo ya kawaida.</p>
+        <table class="phrase-table">
+          <thead><tr><th>Kifaransa</th><th>Kiswahili</th><th>Sauti</th></tr></thead>
+          <tbody>
+            <tr><td class="fr">Je parle un peu français.</td><td class="sw">Ninazungumza Kifaransa kidogo.</td><td><button class="say" data-say="Je parle un peu français.">▶</button></td></tr>
+            <tr><td class="fr">Je ne comprends pas.</td><td class="sw">Sielewi.</td><td><button class="say" data-say="Je ne comprends pas.">▶</button></td></tr>
+            <tr><td class="fr">Parlez-vous anglais ?</td><td class="sw">Unazungumza Kiingereza?</td><td><button class="say" data-say="Parlez-vous anglais ?">▶</button></td></tr>
+            <tr><td class="fr">Combien ça coûte ?</td><td class="sw">Bei gani?</td><td><button class="say" data-say="Combien ça coûte ?">▶</button></td></tr>
+            <tr><td class="fr">Où est la gare ?</td><td class="sw">Stesheni iko wapi?</td><td><button class="say" data-say="Où est la gare ?">▶</button></td></tr>
+            <tr><td class="fr">Je voudrais de l'eau, s'il vous plaît.</td><td class="sw">Ningependa maji, tafadhali.</td><td><button class="say" data-say="Je voudrais de l'eau, s'il vous plaît.">▶</button></td></tr>
+            <tr><td class="fr">L'addition, s'il vous plaît.</td><td class="sw">Bili, tafadhali.</td><td><button class="say" data-say="L'addition, s'il vous plaît.">▶</button></td></tr>
+            <tr><td class="fr">Je suis perdu(e).</td><td class="sw">Nimepotea.</td><td><button class="say" data-say="Je suis perdu.">▶</button></td></tr>
+            <tr><td class="fr">Pouvez-vous m'aider ?</td><td class="sw">Unaweza kunisaidia?</td><td><button class="say" data-say="Pouvez-vous m'aider ?">▶</button></td></tr>
+            <tr><td class="fr">Je suis désolé(e).</td><td class="sw">Samahani / Ninasikitika.</td><td><button class="say" data-say="Je suis désolé.">▶</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tab-panel" id="sarufi">
+        <h3 style="font-family:Georgia,serif;color:var(--navy);font-size:26px;margin-bottom:6px">Sarufi rahisi</h3>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:20px">Kifaransa kinatumia makala (articles) kulingana na jinsia ya nomino.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
+          <div style="background:#f7f2e8;padding:22px;border-radius:14px">
+            <h4 style="color:var(--navy);margin-bottom:10px">Makala ya kiume</h4>
+            <p style="font-size:14px;color:#5a657c"><strong>le</strong> — kwa nomino moja ya kiume<br><em>le livre</em> = kitabu<br><strong>un</strong> — "moja" ya kiume<br><em>un livre</em> = kitabu kimoja</p>
+          </div>
+          <div style="background:#f7f2e8;padding:22px;border-radius:14px">
+            <h4 style="color:var(--navy);margin-bottom:10px">Makala ya kike</h4>
+            <p style="font-size:14px;color:#5a657c"><strong>la</strong> — kwa nomino moja ya kike<br><em>la table</em> = meza<br><strong>une</strong> — "moja" ya kike<br><em>une table</em> = meza moja</p>
+          </div>
+        </div>
+        <div style="background:#f7f2e8;padding:22px;border-radius:14px;margin-top:16px">
+          <h4 style="color:var(--navy);margin-bottom:10px">Wingi</h4>
+          <p style="font-size:14px;color:#5a657c"><strong>les</strong> — kwa nomino nyingi<br><em>les livres</em> = vitabu<br><em>les tables</em> = meza<br><strong>des</strong> — "baadhi ya" kwa wingi<br><em>des livres</em> = vitabu</p>
+        </div>
+        <div class="sound-note"><span>📝</span><div><strong>Kumbuka:</strong> Kifaransa kina jinsia kwa kila nomino. Ni vizuri kujifunza nomino pamoja na makala yake — kwa mfano, jifunze <em>la table</em>, sio <em>table</em> pekee.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="matamshi" style="background:#f5efe3">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Sikiliza na rudia</div>
+      <h2>Matamshi ya Kifaransa, kwa sauti.</h2>
+      <p>Bofya neno lolote kusikiliza matamshi. Rudia kwa sauti — mazoezi ya mara kwa mara ndiyo siri ya matamshi mazuri.</p>
+    </div>
+    <div class="pronounce-grid">
+      <div class="sound-card"><div class="big">Bonjour</div><div class="hint">bon-JOOR</div><button class="say" data-say="Bonjour">▶ Sikiliza</button></div>
+      <div class="sound-card"><div class="big">Merci</div><div class="hint">mer-SEE</div><button class="say" data-say="Merci">▶ Sikiliza</button></div>
+      <div class="sound-card"><div class="big">S'il vous plaît</div><div class="hint">seel voo PLEH</div><button class="say" data-say="S'il vous plaît">▶ Sikiliza</button></div>
+      <div class="sound-card"><div class="big">Au revoir</div><div class="hint">oh ruh-VWAHR</div><button class="say" data-say="Au revoir">▶ Sikiliza</button></div>
+      <div class="sound-card"><div class="big">Comment ça va ?</div><div class="hint">ko-MAHN sah VAH</div><button class="say" data-say="Comment ça va ?">▶ Sikiliza</button></div>
+      <div class="sound-card"><div class="big">Je m'appelle</div><div class="hint">zhuh mah-PEL</div><button class="say" data-say="Je m'appelle">▶ Sikiliza</button></div>
+      <div class="sound-card"><div class="big">Enchanté</div><div class="hint">ahn-shahn-TAY</div><button class="say" data-say="Enchanté">▶ Sikiliza</button></div>
+      <div class="sound-card"><div class="big">Bonne nuit</div><div class="hint">bun NWEE</div><button class="say" data-say="Bonne nuit">▶ Sikiliza</button></div>
+    </div>
+    <div class="sound-note"><span>🔊</span><div><strong>Kuhusu sauti:</strong> Website hii inatumia sauti ya kifaa chako. Kwa matamshi bora, tumia kifaa kinachounga mkono Kifaransa au rekodi sauti zako mwenyewe baadaye.</div></div>
+  </div>
+</section>
+
+<section id="mazoezi">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Pima ujuzi wako</div>
+      <h2>Mazoezi ya haraka.</h2>
+      <p>Jaribu swali hili dogo. Ukikosea, usijali — marudio ndiyo njia ya kujifunza.</p>
+    </div>
+    <div class="quiz">
+      <h3 id="quiz-question">Nini maana ya "Bonjour"?</h3>
+      <p class="sub">Chagua jibu sahihi hapa chini.</p>
+      <div class="quiz-options" id="quiz-options">
+        <button data-answer="wrong">Kwaheri</button>
+        <button data-answer="correct">Habari za asubuhi</button>
+        <button data-answer="wrong">Asante sana</button>
+        <button data-answer="wrong">Tafadhali</button>
+      </div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    </div>
+  </div>
+</section>
+
+<section id="kuhusu">
+  <div class="wrap about-grid">
+    <div class="about-photo">
+      <div class="portrait">
+        <!-- Badilisha na picha yako: <img src="picha-yangu.jpg" alt="Nahumu Chihonelo"> -->
+        <div class="initials">NC</div>
+      </div>
+    </div>
+    <div class="about-copy">
+      <div class="kicker">Kuhusu mwalimu</div>
+      <h2>Nahumu Chihonelo</h2>
+      <p>Karibu! Mimi ni Nahumu Chihonelo, mwalimu wa Kifaransa. Nimeunda darasa hili la mtandaoni ili Watanzania na wasemaji wa Kiswahili waweze kujifunza Kifaransa kwa lugha wanayoielewa vizuri.</p>
+      <p>Ninaamini kwamba lugha haijifunzwi kwa kukariri pekee — inajifunzwa kwa kusikiliza, kuzungumza na kufanya makosa bila woga. Kwa hiyo masomo yangu yamejaa mazoezi, sauti na mifano ya maisha halisi.</p>
+      <div class="quote">"Lugha mpya ni mlango mpya. Fungua, ingia, na usiogope kukosea."</div>
+      <a href="#mawasiliano" class="btn btn-primary">Wasiliana nami</a>
+    </div>
+  </div>
+</section>
+
+<section id="mawasiliano">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <div class="kicker" style="color:#f3d08a">Tuanze safari</div>
+        <h2>Una swali? Niandikie.</h2>
+        <p>Kama unahitaji msaada wa somo, unataka masomo ya kibinafsi au una pendekezo, wasiliana nami. Nitafurahi kukusikia.</p>
+      </div>
+      <form class="contact-form" action="mailto:nahumu@example.com" method="post" enctype="text/plain">
+        <input type="text" name="jina" placeholder="Jina lako" required>
+        <input type="email" name="barua-pepe" placeholder="Barua pepe yako" required>
+        <textarea name="ujumbe" placeholder="Ujumbe wako..." required></textarea>
+        <button class="btn btn-primary" type="submit">Tuma ujumbe</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <div style="font-family:Georgia,serif;font-size:18px;color:var(--navy);margin-bottom:4px">Nahumu Chihonelo</div>
+      <p>© <span id="year"></span> Nahumu Chihonelo. Kifaransa kwa Kiswahili.</p>
+    </div>
+    <div class="socials">
+      <a href="#" aria-label="Facebook">f</a>
+      <a href="#" aria-label="Instagram">ig</a>
+      <a href="#" aria-label="YouTube">▶</a>
+      <a href="#" aria-label="WhatsApp">wa</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  function speak(text) {
+    if (!('speechSynthesis' in window)) {
+      alert('Kifaa chako hakiungi mkono sauti. Tafadhali tumia kivinjari kingine.');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'fr-FR';
+    utterance.rate = 0.82;
+    utterance.pitch = 1;
+    const voices = window.speechSynthesis.getVoices();
+    const frenchVoice = voices.find(v => v.lang === 'fr-FR') || voices.find(v => v.lang.startsWith('fr'));
+    if (frenchVoice) utterance.voice = frenchVoice;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  document.querySelectorAll('[data-say]').forEach(btn => {
+    btn.addEventListener('click', () => speak(btn.dataset.say));
+  });
+
+  const questions = [
+    {q:'Nini maana ya "Bonjour"?', options:['Kwaheri','Habari za asubuhi','Asante sana','Tafadhali'], answer:'Habari za asubuhi'},
+    {q:'Nini maana ya "Merci"?', options:['Asante','Samahani','Karibu','Ndiyo'], answer:'Asante'},
+    {q:'"Au revoir" ni nini kwa Kiswahili?', options:['Habari','Kwaheri','Asante','Tafadhali'], answer:'Kwaheri'},
+    {q:'Nini maana ya "Je m\'appelle..."?', options:['Ninaenda...','Naitwa...','Ninapenda...','Nina...'], answer:'Naitwa...'},
+    {q:'"Comment ça va ?" ni swali gani?', options:['Bei gani?','Uko wapi?','Habari yako?','Una umri gani?'], answer:'Habari yako?'}
+  ];
+
+  let currentQuestion = 0;
+  const questionEl = document.getElementById('quiz-question');
+  const optionsEl = document.getElementById('quiz-options');
+  const feedbackEl = document.getElementById('quiz-feedback');
+
+  function loadQuestion() {
+    const q = questions[currentQuestion];
+    questionEl.textContent = q.q;
+    optionsEl.innerHTML = '';
+    feedbackEl.textContent = '';
+    q.options.forEach(opt => {
+      const b = document.createElement('button');
+      b.textContent = opt;
+      b.addEventListener('click', () => {
+        if (opt === q.answer) {
+          b.classList.add('correct');
+          feedbackEl.textContent = 'Sahihi! Hongera. 🎉';
+          setTimeout(() => {
+            currentQuestion = (currentQuestion + 1) % questions.length;
+            loadQuestion();
+          }, 1200);
+        } else {
+          b.classList.add('wrong');
+          feedbackEl.textContent = 'Jibu si sahihi. Jaribu tena!';
+        }
+      });
+      optionsEl.appendChild(b);
+    });
+  }
+  loadQuestion();
+</script>
+</body>
+</html>
